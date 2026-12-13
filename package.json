@@ -1,7 +1,7 @@
 {
   "name": "pi-cliproxiapi-auth",
   "version": "1.2.0",
-  "description": "Pi-mono (omp) extension for CLIProxyAPI — connect, /v1/models discovery, models.json + models.dev enrichment",
+  "description": "Pi-mono (omp) extension for CLIProxyAPI \u2014 connect, /v1/models discovery, models.json + models.dev enrichment",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -53,7 +53,7 @@
   },
   "pi": {
     "extensions": [
-      "./dist/index.js"
+      "./index.ts"
     ]
   },
   "devDependencies": {
