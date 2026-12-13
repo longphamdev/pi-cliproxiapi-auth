@@ -284,6 +284,9 @@ export interface OmpModel {
     thinkingFormat?: CliproxyThinkingFormat;
     supportsReasoningEffort?: boolean;
     maxTokensField?: 'max_completion_tokens' | 'max_tokens';
+    sendSessionAffinityHeaders?: boolean;
+    sessionAffinityFormat?: 'openai' | 'openai-nosession' | 'openrouter';
+    promptCacheKeyMode?: 'auto' | 'enabled' | 'disabled';
   };
   input: ('text' | 'image')[];
   cost: { input: number; output: number; cacheRead: number; cacheWrite: number };
@@ -326,6 +329,27 @@ export function toOmpModel(
       thinkingFormat: format,
       supportsReasoningEffort,
       ...(maxTokensField ? { maxTokensField } : {}),
+    };
+  }
+
+  // Session-affinity / prompt-cache-key compat passes through for every model,
+  // including non-reasoning ones; per-model config wins over the default.
+  const sendSessionAffinityHeaders =
+    userModelCompat?.sendSessionAffinityHeaders ?? userDefaultCompat?.sendSessionAffinityHeaders;
+  const sessionAffinityFormat =
+    userModelCompat?.sessionAffinityFormat ?? userDefaultCompat?.sessionAffinityFormat;
+  const promptCacheKeyMode =
+    userModelCompat?.promptCacheKeyMode ?? userDefaultCompat?.promptCacheKeyMode;
+  if (
+    sendSessionAffinityHeaders !== undefined ||
+    sessionAffinityFormat !== undefined ||
+    promptCacheKeyMode !== undefined
+  ) {
+    compat = {
+      ...compat,
+      ...(sendSessionAffinityHeaders !== undefined ? { sendSessionAffinityHeaders } : {}),
+      ...(sessionAffinityFormat !== undefined ? { sessionAffinityFormat } : {}),
+      ...(promptCacheKeyMode !== undefined ? { promptCacheKeyMode } : {}),
     };
   }
 

@@ -110,6 +110,12 @@ export interface CliproxyCompatConfig {
   contextWindow?: number;
   maxTokens?: number;
   vision?: boolean;
+  /** Send session-affinity headers (session_id, x-client-request-id, x-session-affinity) derived from the pi session id. */
+  sendSessionAffinityHeaders?: boolean;
+  /** Session-affinity header format. 'openai' sends session_id + x-client-request-id + x-session-affinity. */
+  sessionAffinityFormat?: 'openai' | 'openai-nosession' | 'openrouter';
+  /** Controls the prompt_cache_key request field: 'enabled' sends it whenever caching is active, for compatible proxies. */
+  promptCacheKeyMode?: 'auto' | 'enabled' | 'disabled';
 }
 
 export interface CliproxyModelsDevConfig {

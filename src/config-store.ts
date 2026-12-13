@@ -133,6 +133,21 @@ function sanitizeCompat(raw: Record<string, unknown>): CliproxyExtensionSettings
   const contextWindow = isPositiveNumber(raw.contextWindow) ? raw.contextWindow : undefined;
   const maxTokens = isPositiveNumber(raw.maxTokens) ? raw.maxTokens : undefined;
   const vision = isBoolean(raw.vision) ? raw.vision : undefined;
+  const sendSessionAffinityHeaders = isBoolean(raw.sendSessionAffinityHeaders)
+    ? raw.sendSessionAffinityHeaders
+    : undefined;
+  const sessionAffinityFormat =
+    raw.sessionAffinityFormat === 'openai' ||
+    raw.sessionAffinityFormat === 'openai-nosession' ||
+    raw.sessionAffinityFormat === 'openrouter'
+      ? raw.sessionAffinityFormat
+      : undefined;
+  const promptCacheKeyMode =
+    raw.promptCacheKeyMode === 'auto' ||
+    raw.promptCacheKeyMode === 'enabled' ||
+    raw.promptCacheKeyMode === 'disabled'
+      ? raw.promptCacheKeyMode
+      : undefined;
 
   const hasAny =
     reasoning !== undefined ||
@@ -141,7 +156,10 @@ function sanitizeCompat(raw: Record<string, unknown>): CliproxyExtensionSettings
     maxTokensField !== undefined ||
     contextWindow !== undefined ||
     maxTokens !== undefined ||
-    vision !== undefined;
+    vision !== undefined ||
+    sendSessionAffinityHeaders !== undefined ||
+    sessionAffinityFormat !== undefined ||
+    promptCacheKeyMode !== undefined;
   if (!hasAny) return undefined;
 
   return {
@@ -152,6 +170,9 @@ function sanitizeCompat(raw: Record<string, unknown>): CliproxyExtensionSettings
     ...(contextWindow !== undefined ? { contextWindow } : {}),
     ...(maxTokens !== undefined ? { maxTokens } : {}),
     ...(vision !== undefined ? { vision } : {}),
+    ...(sendSessionAffinityHeaders !== undefined ? { sendSessionAffinityHeaders } : {}),
+    ...(sessionAffinityFormat ? { sessionAffinityFormat } : {}),
+    ...(promptCacheKeyMode ? { promptCacheKeyMode } : {}),
   };
 }
 function sanitizeModelCompat(raw: Record<string, unknown>): CliproxyExtensionSettings['modelCompat'] {
